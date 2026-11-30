@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarun Reddy Nalla | Software Developer</title>
+<meta name="description" content="Tarun Reddy Nalla: software developer building backend services with Spring Boot and Kafka, and AI features with LLMs and RAG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0E1726;
+    --panel: #16233A;
+    --line: #26354F;
+    --text: #E6EDF5;
+    --muted: #8FA3BF;
+    --amber: #F5B445;
+    --teal: #5CC8C2;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font: 400 1.0625rem/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  a:hover { color: var(--amber); }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- top bar ---------- */
+  header.top {
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 64px;
+  }
+  .brand { font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 28px; font-size: 0.95rem; }
+  nav a:hover { color: var(--text); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 88px 0 96px; }
+  .hero .wrap {
+    display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin: 0 0 20px;
+  }
+  .hero p.lede { color: var(--muted); font-size: 1.15rem; margin: 0 0 32px; max-width: 34ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 6px;
+    font-weight: 500; font-size: 0.98rem; text-decoration: none;
+    border: 1px solid var(--line); color: var(--text);
+  }
+  .btn.primary { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+  .btn.primary:hover { background: #FFC766; color: var(--ink); }
+  .btn:hover { border-color: var(--muted); color: var(--text); }
+
+  /* the API response panel: the one loud thing on the page */
+  .api {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: 400 0.92rem/1.7 var(--mono);
+    overflow: hidden;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+  }
+  .api .req {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 12px 18px; border-bottom: 1px solid var(--line); color: var(--muted);
+  }
+  .api .req b { color: var(--teal); font-weight: 500; }
+  .api .status { color: var(--amber); }
+  .api pre { margin: 0; padding: 18px 20px 22px; white-space: pre; overflow-x: auto; }
+  .k { color: var(--amber); }
+  .s { color: var(--teal); }
+  .n { color: #C7A4FF; }
+  .p { color: var(--muted); }
+  .cursor { display: inline-block; width: 0.6ch; background: var(--teal); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- sections ---------- */
+  section.block { padding: 72px 0; border-top: 1px solid var(--line); }
+  section.block h2 {
+    font-size: 1.75rem; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600;
+  }
+  section.block .intro { color: var(--muted); margin: 0 0 40px; max-width: 62ch; }
+
+  /* projects: list rows, not cards */
+  .project {
+    display: grid; grid-template-columns: 240px 1fr; gap: 40px;
+    padding: 32px 0; border-top: 1px solid var(--line);
+  }
+  .project:first-of-type { border-top: 0; padding-top: 0; }
+  .project h3 { margin: 0 0 6px; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; }
+  .project .stack { color: var(--muted); font-size: 0.95rem; margin: 0 0 16px; }
+  .project .links a { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+  .project p { margin: 0 0 14px; max-width: 64ch; }
+  .project ul { margin: 0; padding-left: 1.1em; color: var(--muted); max-width: 64ch; }
+  .project li { margin-bottom: 6px; }
+  .project li strong { color: var(--text); font-weight: 500; }
+
+  /* experience: a real timeline */
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .timeline > li { position: relative; padding: 0 0 40px 32px; }
+  .timeline > li:last-child { padding-bottom: 0; }
+  .timeline > li::before {
+    content: ""; position: absolute; left: -7px; top: 8px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--ink); border: 2px solid var(--teal);
+  }
+  .timeline > li.current::before { background: var(--teal); }
+  .role { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; }
+  .role h3 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+  .role .when { color: var(--muted); font-size: 0.95rem; }
+  .where { color: var(--muted); margin: 2px 0 12px; }
+  .timeline ul { margin: 0; padding-left: 1.1em; max-width: 68ch; }
+  .timeline ul li { margin-bottom: 6px; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: 200px 1fr; gap: 14px 40px; margin: 0; }
+  .skills dt { color: var(--muted); }
+  .skills dd { margin: 0; }
+
+  .edu h3 { margin: 16px 0 0; font-size: 1.15rem; font-weight: 600; }
+  .edu p { margin: 4px 0 0; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 56px 0 72px; }
+  footer h2 { font-size: 1.75rem; margin: 0 0 12px; font-weight: 600; letter-spacing: -0.015em; }
+  footer p { color: var(--muted); margin: 0 0 24px; max-width: 52ch; }
+  footer small { display: block; margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px) {
+    .hero { padding: 56px 0 64px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .project { grid-template-columns: 1fr; gap: 12px; }
+    .project .links a { display: inline-block; margin-right: 18px; }
+    .skills { grid-template-columns: 1fr; gap: 2px; }
+    .skills dd { margin-bottom: 14px; }
+    nav a { margin-left: 18px; }
+  }
+  @media (max-width: 520px) {
+    nav { display: none; }
+    .api { font-size: 0.82rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cursor { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Tarun Reddy Nalla</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>I build backend services that hold up in production.</h1>
+        <p class="lede">Software developer working with Java, Spring Boot, REST APIs and Kafka, and building AI features with LLMs and RAG. Based in the San Francisco Bay Area.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="https://github.com/trident16">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/tarunreddynalla/">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="api" role="img" aria-label="A sample API response describing Tarun: software developer working with Spring Boot, Kafka, MongoDB, PostgreSQL, RAG and LLMs; Arizona State University graduate.">
+        <div class="req"><span><b>GET</b> /api/tarun</span><span class="status">200 OK</span></div>
+<pre aria-hidden="true"><span class="p">{</span>
+  <span class="k">"name"</span><span class="p">:</span> <span class="s">"Tarun Reddy Nalla"</span><span class="p">,</span>
+  <span class="k">"role"</span><span class="p">:</span> <span class="s">"Software Developer"</span><span class="p">,</span>
+  <span class="k">"backend"</span><span class="p">:</span> <span class="p">[</span><span class="s">"Spring Boot"</span><span class="p">,</span> <span class="s">"Kafka"</span><span class="p">]</span><span class="p">,</span>
+  <span class="k">"data"</span><span class="p">:</span> <span class="p">[</span><span class="s">"MongoDB"</span><span class="p">,</span> <span class="s">"PostgreSQL"</span><span class="p">]</span><span class="p">,</span>
+  <span class="k">"ai"</span><span class="p">:</span> <span class="p">[</span><span class="s">"RAG"</span><span class="p">,</span> <span class="s">"LLMs"</span><span class="p">]</span><span class="p">,</span>
+  <span class="k">"school"</span><span class="p">:</span> <span class="s">"Arizona State University"</span>
+<span class="p">}</span><span class="cursor">&nbsp;</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="intro">Each one is on GitHub with tests and a CI pipeline, and a README that explains the design decisions.</p>
+
+      <article class="project">
+        <div>
+          <h3>Inventory Event Service</h3>
+          <p class="stack">Java 17, Spring Boot, Kafka, MongoDB, Spring Security, Docker</p>
+          <div class="links">
+            <a href="https://github.com/trident16/inventory-event-service">Code on GitHub</a>
+          </div>
+        </div>
+        <div>
+          <p>A backend service for tracking warehouse stock. Users record stock coming in and going out through a secured REST API, every change is published to Kafka, and a consumer raises an alert when an item runs low.</p>
+          <ul>
+            <li><strong>Optimistic locking</strong> so two people updating the same item at once can't overwrite each other.</li>
+            <li><strong>Stateless JWT auth</strong> with USER and ADMIN roles.</li>
+            <li><strong>Idempotent Kafka consumer</strong>: a redelivered event never creates a second alert, and events are keyed by item so they stay in order.</li>
+            <li>Starts with one command using Docker Compose (app, MongoDB, Kafka).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>insight.ai</h3>
+          <p class="stack">Python, RAG, Hugging Face, FAISS, Streamlit</p>
+          <div class="links">
+            <a href="https://github.com/trident16/insight-ai">Code on GitHub</a>
+          </div>
+        </div>
+        <div>
+          <p>Chat with your own documents. Upload PDFs, Word or text files and ask questions; the app finds the relevant passages and an LLM answers from them, citing the file and page.</p>
+          <ul>
+            <li><strong>RAG pipeline built from scratch</strong>: chunking with overlap, embeddings, FAISS similarity search and a grounded prompt.</li>
+            <li><strong>Doesn't make things up</strong>: if no passage is relevant enough, it says so without calling the LLM.</li>
+            <li>Follow-up questions work, and every answer shows its sources.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>CKD Prediction</h3>
+          <p class="stack">Python, scikit-learn, pandas, matplotlib</p>
+          <div class="links">
+            <a href="https://github.com/trident16/ckd-prediction">Code on GitHub</a>
+          </div>
+        </div>
+        <div>
+          <p>Predicting chronic kidney disease from routine blood and urine tests, using a real clinical dataset of 400 patients.</p>
+          <ul>
+            <li><strong>Cleaned a messy real-world file</strong> that standard readers can't parse.</li>
+            <li><strong>Leakage-free comparison</strong> of four models with cross-validation, imputing missing values inside each fold.</li>
+            <li><strong>Didn't trust one perfect score</strong>: repeated the evaluation over 10 random splits for an honest 99.4% average, and checked that the model relies on real kidney markers.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="intro">Backend and data work in robotics manufacturing and travel.</p>
+
+      <ol class="timeline">
+        <li class="current">
+          <div class="role"><h3>Production Associate</h3><span class="when">Aug 2026 – present</span></div>
+          <p class="where">Matic Robots, San Francisco, CA</p>
+          <ul>
+            <li>Built and maintained Spring Boot microservices and REST APIs used by the production line, robot testing and inventory teams.</li>
+            <li>Secured APIs with Spring Security and JWT-based authentication.</li>
+            <li>Used Apache Kafka for event streaming between microservices.</li>
+            <li>Containerized services with Docker and deployed them on AWS.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="role"><h3>Data Analyst</h3><span class="when">Jan 2026 – Jul 2026</span></div>
+          <p class="where">Integrated.Travel, Tempe, AZ</p>
+          <ul>
+            <li>Built Spring Batch jobs to process and transform customer data.</li>
+            <li>Designed data models and wrote queries in MongoDB to support reporting and analysis.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="intro">What I use day to day and in my projects.</p>
+      <dl class="skills">
+        <dt>Languages</dt><dd>Java (8/11/17), Python, SQL</dd>
+        <dt>Backend</dt><dd>Spring Boot, Spring Security, Spring Data, Spring Batch, Hibernate, REST APIs, microservices</dd>
+        <dt>Data &amp; messaging</dt><dd>Apache Kafka, MongoDB, PostgreSQL, MySQL</dd>
+        <dt>AI &amp; ML</dt><dd>RAG, LLMs, Hugging Face, FAISS, scikit-learn, pandas, Streamlit</dd>
+        <dt>DevOps &amp; cloud</dt><dd>Docker, AWS, GitHub Actions, Maven, Git</dd>
+        <dt>Testing</dt><dd>JUnit 5, Mockito, MockMvc, pytest</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block edu">
+    <div class="wrap">
+      <h2>Education</h2>
+      <h3>M.S. in Information Technology, Arizona State University</h3>
+      <p>Tempe, AZ. Graduated December 2025.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm open to Software Developer and Software Engineer roles, especially Java and backend work. The quickest way to reach me is email.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:tarunreddynalla163@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/tarunreddynalla/">LinkedIn</a>
+      <a class="btn" href="https://github.com/trident16">GitHub</a>
+    </div>
+    <small>© 2026 Tarun Reddy Nalla</small>
+  </div>
+</footer>
+
+</body>
+</html>
