@@ -37,9 +37,16 @@
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
   /* ---------- top bar ---------- */
+  /* stays visible while scrolling so the section links are always one click away */
   header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(14, 23, 38, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
+  /* keep section titles from landing underneath the sticky header */
+  section[id], footer[id] { scroll-margin-top: 80px; }
   header.top .wrap {
     display: flex; justify-content: space-between; align-items: center;
     height: 64px;
@@ -47,6 +54,7 @@
   .brand { font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
   nav a { color: var(--muted); text-decoration: none; margin-left: 28px; font-size: 0.95rem; }
   nav a:hover { color: var(--text); }
+  nav a.active { color: var(--amber); }
 
   /* ---------- hero ---------- */
   .hero { padding: 88px 0 96px; }
@@ -156,7 +164,9 @@
     nav a { margin-left: 18px; }
   }
   @media (max-width: 520px) {
-    nav { display: none; }
+    header.top .wrap { height: auto; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 12px; padding-bottom: 12px; }
+    nav a { margin: 0 18px 0 0; }
+    section[id], footer[id] { scroll-margin-top: 100px; }
     .api { font-size: 0.82rem; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -332,6 +342,28 @@
     <small>© 2026 Tarun Reddy Nalla</small>
   </div>
 </footer>
+
+<script>
+  // Highlight the header link for the section currently on screen.
+  (function () {
+    var links = document.querySelectorAll('nav a[href^="#"]');
+    if (!('IntersectionObserver' in window) || !links.length) return;
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+        var link = byId[entry.target.id];
+        if (link) { link.classList.add('active'); link.setAttribute('aria-current', 'true'); }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(byId).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  })();
+</script>
 
 </body>
 </html>
